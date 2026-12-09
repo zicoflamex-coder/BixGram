@@ -1,46 +1,34 @@
-## BixGram messenger for Android
+# BixGram for Android
 
-[Telegram](https://telegram.org) is a messaging app with a focus on speed and security. It’s superfast, simple and free.
-This repo contains the official source code for [Telegram App for Android](https://play.google.com/store/apps/details?id=org.telegram.messenger).
+BixGram is an independent, unofficial Android messaging client built from the Telegram Android open-source codebase. It connects to the Telegram network using the Telegram API and MTProto protocol while developing its own product identity and user interface.
 
-## Creating your Telegram Application
+> BixGram is not affiliated with Telegram. Telegram is a trademark of its respective owner.
 
-We welcome all developers to use our API and source code to create applications on our platform.
-There are several things we require from **all developers** for the moment.
+## Project direction
 
-1. [**Obtain your own api_id**](https://core.telegram.org/api/obtaining_api_id) for your application.
-2. Please **do not** use the name Telegram for your app — or make sure your users understand that it is unofficial.
-3. Kindly **do not** use our standard logo (white paper plane in a blue circle) as your app's logo.
-3. Please study our [**security guidelines**](https://core.telegram.org/mtproto/security_guidelines) and take good care of your users' data and privacy.
-4. Please remember to publish **your** code too in order to comply with the licences.
+- Android-native application based on the upstream Telegram Android architecture.
+- Application ID: `com.zico.bixgram`.
+- Visual direction: custom Liquid Glass interface.
+- Default appearance: White Liquid Glass.
+- Alternate appearance: Midnight Glass.
+- Languages: Persian (RTL) and English (LTR).
+- Core messaging compatibility remains the priority; experimental server-side features are out of scope for the initial client.
 
-### API, Protocol documentation
+## Build prerequisites
 
-Telegram API manuals: https://core.telegram.org/api
+Use the Android Studio and Android SDK/NDK versions required by the current source tree. Open the repository as an existing Gradle project.
 
-MTproto protocol manuals: https://core.telegram.org/mtproto
+Before distributing a build:
 
-### Compilation Guide
+1. Obtain and configure an API ID and API hash for your own Telegram application, following the [Telegram API documentation](https://core.telegram.org/api/obtaining_api_id).
+2. Replace the sample Firebase configuration with a Firebase project configured for `com.zico.bixgram`. Until then, Google Services integration is intentionally skipped when no matching Firebase client exists; Firebase-dependent features such as push notifications will not be configured.
+3. Replace the sample signing keystore and credentials with a keystore that you control. Never ship a release signed with sample credentials.
+4. Review privacy, permissions, and security settings before distribution.
 
-**Note**: In order to support [reproducible builds](https://core.telegram.org/reproducible-builds), this repo contains dummy release.keystore,  google-services.json and filled variables inside BuildVars.java. Before publishing your own APKs please make sure to replace all these files with your own.
+## License and upstream obligations
 
-You will require Android Studio 2025.1.4, Android NDK 27.2.12479018 and Android SDK 36.
+This project is derived from Telegram's Android source code and remains subject to the upstream license and applicable notices. Publish corresponding source changes and retain required copyright and license notices when distributing derivative builds. See [LICENSE](LICENSE) and the upstream [Telegram Android repository](https://github.com/DrKLO/Telegram).
 
-1. Clone the Telegram source code with its submodules:
-   ```bash
-   git clone --recursive --shallow-submodules https://github.com/DrKLO/Telegram.git Telegram
-   ```
-   In case you forgot the `--recursive` flag, change to the `Telegram` directory and run:
-   ```bash
-   git submodule init && git submodule update --init --recursive --depth=1
-   ```
-2. Copy your release.keystore into TMessagesProj/config
-3. Fill out RELEASE_KEY_PASSWORD, RELEASE_KEY_ALIAS, RELEASE_STORE_PASSWORD in gradle.properties to access your  release.keystore
-4.  Go to https://console.firebase.google.com/, create two android apps with application IDs org.telegram.messenger and org.telegram.messenger.beta, turn on firebase messaging and download google-services.json, which should be copied to the same folder as TMessagesProj.
-5. Open the project in the Studio (note that it should be opened, NOT imported).
-6. Fill out values in TMessagesProj/src/main/java/org/telegram/messenger/BuildVars.java – there’s a link for each of the variables showing where and which data to obtain.
-7. You are ready to compile Telegram.
+## Current development
 
-### Localization
-
-We moved all translations to https://translations.telegram.org/en/android/. Please use it.
+Active work is performed on the `bixgram-development` branch. The `master` branch is kept unchanged while the BixGram identity and interface are developed.
