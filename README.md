@@ -29,6 +29,15 @@ Before distributing a build:
 
 This project is derived from Telegram's Android source code and remains subject to the upstream license and applicable notices. Publish corresponding source changes and retain required copyright and license notices when distributing derivative builds. See [LICENSE](LICENSE) and the upstream [Telegram Android repository](https://github.com/DrKLO/Telegram).
 
+## Visual system
+
+The Android source already includes Telegram's native glass rendering pipeline. BixGram uses that implementation as its foundation rather than simulating glass with static images:
+
+- Floating bottom navigation uses the RenderNode-backed liquid-glass source on supported Android versions.
+- Frosted and static fallbacks are retained for devices where the full effect is unavailable or disabled.
+- The default palette is White Liquid Glass with a restrained ice-blue accent; the existing Android dark theme provides the Midnight Glass base.
+- The launcher identity is an original abstract BixGram mark, not Telegram's paper-plane logo.
+
 ## Current development
 
 Active work is performed on the `bixgram-development` branch. The `master` branch is kept unchanged while the BixGram identity and interface are developed.
