@@ -137,8 +137,8 @@
             android:enabled="false"
             android:name="org.telegram.messenger.VintageIcon"
             android:targetActivity="org.telegram.ui.LaunchActivity"
-            android:icon="@mipmap/icon_6_launcher"
-            android:roundIcon="@mipmap/icon_6_launcher_round"
+            android:icon="@mipmap/bixgram_launcher"
+            android:roundIcon="@mipmap/bixgram_launcher_round"
             android:exported="true">
 
             <intent-filter>
