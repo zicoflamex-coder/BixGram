@@ -3879,7 +3879,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
         }
 
         // BixGram's inbox uses individually surfaced conversation cards on a quiet neutral canvas.
-        if (parentFragment != null && parentFragment.isBixGramHomeCardStyle() && translationX == 0.0f && cornerProgress == 0.0f && !drawArchive) {
+        if (parentFragment != null && parentFragment.isBixGramHomeCardStyle() && translationX == 0.0f && cornerProgress == 0.0f) {
             bixgramCardRect.set(dp(8), dp(3), getMeasuredWidth() - dp(8), getMeasuredHeight() - dp(3));
             bixgramCardPaint.setStyle(Paint.Style.FILL);
             bixgramCardPaint.setColor(Theme.getColor(Theme.key_windowBackgroundWhite, resourcesProvider));
