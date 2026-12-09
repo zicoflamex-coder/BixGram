@@ -37,7 +37,14 @@ jobs:
       - name: Install Android build dependencies
         run: |
           mkdir -p "$ANDROID_HOME"
+          set +o pipefail
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses
+          license_status=${PIPESTATUS[1]}
+          set -o pipefail
+          if [ "$license_status" -ne 0 ]; then
+            echo "Android SDK license acceptance failed (exit $license_status)"
+            exit "$license_status"
+          fi
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install \
             "platform-tools" \
             "platforms;android-36" \
