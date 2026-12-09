@@ -45,6 +45,7 @@ import java.util.List;
 public class ChatListItemAnimator extends DefaultItemAnimator {
 
     public static final long DEFAULT_DURATION = 250;
+    private static final float BIXGRAM_MESSAGE_ENTER_SCALE = 0.96f;
     public static final Interpolator DEFAULT_INTERPOLATOR = new CubicBezierInterpolator(0.19919472913616398, 0.010644531250000006, 0.27920937042459737, 0.91025390625);
 
     @Nullable
@@ -1509,8 +1510,8 @@ public class ChatListItemAnimator extends DefaultItemAnimator {
         view.setAlpha(0f);
         animatorSet.playTogether(ObjectAnimator.ofFloat(view, View.ALPHA, view.getAlpha(), 1f));
         if (useScale) {
-            view.setScaleX(0.9f);
-            view.setScaleY(0.9f);
+            view.setScaleX(BIXGRAM_MESSAGE_ENTER_SCALE);
+            view.setScaleY(BIXGRAM_MESSAGE_ENTER_SCALE);
             animatorSet.playTogether(ObjectAnimator.ofFloat(view, View.SCALE_Y, view.getScaleY(), 1f));
             animatorSet.playTogether(ObjectAnimator.ofFloat(view, View.SCALE_X, view.getScaleX(), 1f));
         } else {
@@ -1534,7 +1535,12 @@ public class ChatListItemAnimator extends DefaultItemAnimator {
 
             @Override
             public void onAnimationCancel(Animator animator) {
-                view.setAlpha(1);
+                // Restore recycled message cells immediately if an enter animation is interrupted.
+                view.setAlpha(1f);
+                view.setScaleX(1f);
+                view.setScaleY(1f);
+                view.setTranslationX(0f);
+                view.setTranslationY(0f);
             }
 
             @Override
