@@ -265,7 +265,13 @@ def getProps(String propName) {
         return "";
     }
 }
-apply plugin: 'com.google.gms.google-services'
+// Apply Google Services only when the Firebase project contains a BixGram client.
+def bixgramGoogleServices = file('google-services.json')
+if (bixgramGoogleServices.exists() && bixgramGoogleServices.text.contains('com.zico.bixgram')) {
+    apply plugin: 'com.google.gms.google-services'
+} else {
+    logger.lifecycle('BixGram: matching google-services.json not found; Firebase integration is skipped.')
+}
 
 task checkVisibility {
     doFirst {
