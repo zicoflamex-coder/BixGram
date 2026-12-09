@@ -11,8 +11,9 @@ import java.util.HashMap;
 
 public class ThemeColors {
 
-    public static final int TELEGRAM_COLOR = 0xFF229AF0;        // -14509328
-    public static final int TELEGRAM_COLOR_TEXT = 0xFF298ACF;   // -14054705
+    // BixGram's restrained ice-blue accent. The legacy constant name is retained for upstream compatibility.
+    public static final int TELEGRAM_COLOR = 0xFF3478F6;
+    public static final int TELEGRAM_COLOR_TEXT = 0xFF2F6FCA;
     public static final int DEFAULT_BLACK_TEXT = 0xFF1A1D21;   // -15065823
 
     private static SparseArray<String> colorKeysMap;
@@ -910,19 +911,19 @@ public class ThemeColors {
 
         defaultColors[key_reactionStarSelector] = 0x40F0AB1F;
 
-        defaultColors[key_glass_defaultIcon] = 0x991B2227; //0xFF747875;
-        defaultColors[key_glass_defaultText] = 0x991B2227; //0xFF737876;
-        defaultColors[key_glass_targetMainTabs] = 0xFFFFFFFF;
-        defaultColors[key_glass_targetMainTopPanel] = 0xFFFFFFFF;
-        defaultColors[key_glass_tabSelected] = 0xFF1a91e6;
-        defaultColors[key_glass_tabSelectedText] = 0xFF0d7fcf;
-        defaultColors[key_glass_tabUnselected] = 0xFF1A1D21;
+        defaultColors[key_glass_defaultIcon] = 0x991A2330;
+        defaultColors[key_glass_defaultText] = 0x991A2330;
+        defaultColors[key_glass_targetMainTabs] = 0xFFF9FBFF;
+        defaultColors[key_glass_targetMainTopPanel] = 0xFFF8FAFD;
+        defaultColors[key_glass_tabSelected] = 0xFF3478F6;
+        defaultColors[key_glass_tabSelectedText] = 0xFF2F6FCA;
+        defaultColors[key_glass_tabUnselected] = 0xFF66717E;
 
         defaultColors[key_botKeyboard_button_danger] = 0xFFdb4646;
         defaultColors[key_botKeyboard_button_primary] = TELEGRAM_COLOR;
         defaultColors[key_botKeyboard_button_success] = 0xFF40b135;
 
-        defaultColors[key_telegram_color_dialogsLogo] = 0xFF168bdb;
+        defaultColors[key_telegram_color_dialogsLogo] = 0xFF3478F6;
         defaultColors[key_telegram_color] = TELEGRAM_COLOR;
         defaultColors[key_telegram_color_text] = TELEGRAM_COLOR_TEXT;
 
