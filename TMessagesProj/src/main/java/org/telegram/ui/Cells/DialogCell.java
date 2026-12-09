@@ -747,6 +747,9 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
     }
 
     private final Theme.ResourcesProvider resourcesProvider;
+    private final Paint bixgramCardPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint bixgramCardStrokePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final RectF bixgramCardRect = new RectF();
 
     public DialogCell(DialogsActivity fragment, Context context, boolean needCheck, boolean forceThreeLines, int account, Theme.ResourcesProvider resourcesProvider) {
         super(context);
@@ -3873,6 +3876,19 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
         }
         if (!visibleOnScreen) {
             return;
+        }
+
+        // BixGram's inbox uses individually surfaced conversation cards on a quiet neutral canvas.
+        if (parentFragment != null && parentFragment.isBixGramHomeCardStyle() && translationX == 0.0f && cornerProgress == 0.0f && !drawArchive) {
+            bixgramCardRect.set(dp(8), dp(3), getMeasuredWidth() - dp(8), getMeasuredHeight() - dp(3));
+            bixgramCardPaint.setStyle(Paint.Style.FILL);
+            bixgramCardPaint.setColor(Theme.getColor(Theme.key_windowBackgroundWhite, resourcesProvider));
+            canvas.drawRoundRect(bixgramCardRect, dp(17), dp(17), bixgramCardPaint);
+
+            bixgramCardStrokePaint.setStyle(Paint.Style.STROKE);
+            bixgramCardStrokePaint.setStrokeWidth(dp(0.7f));
+            bixgramCardStrokePaint.setColor(Theme.multAlpha(Theme.getColor(Theme.key_windowBackgroundWhiteBlackText, resourcesProvider), 0.055f));
+            canvas.drawRoundRect(bixgramCardRect, dp(17), dp(17), bixgramCardStrokePaint);
         }
 
         boolean needInvalidate = false;
