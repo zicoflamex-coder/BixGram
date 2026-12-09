@@ -71,7 +71,6 @@ android {
             debuggable true
             jniDebuggable true
             signingConfig signingConfigs.debug
-            applicationIdSuffix ".beta"
             minifyEnabled false
             shrinkResources false
             multiDexEnabled true
@@ -177,4 +176,10 @@ telegramApp {
     apkName = "app.apk"
 }
 
-apply plugin: 'com.google.gms.google-services'
+// Apply Google Services only when Firebase has a BixGram client.
+def bixgramGoogleServices = file('../TMessagesProj/google-services.json')
+if (bixgramGoogleServices.exists() && bixgramGoogleServices.text.contains('com.zico.bixgram')) {
+    apply plugin: 'com.google.gms.google-services'
+} else {
+    logger.lifecycle('BixGram: matching google-services.json not found; Firebase integration is skipped.')
+}
