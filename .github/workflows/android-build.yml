@@ -18,6 +18,9 @@ jobs:
     name: Build BixGram APK
     runs-on: ubuntu-24.04
     timeout-minutes: 120
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
+      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
     steps:
       - name: Checkout repository and submodules
         uses: actions/checkout@v4
@@ -31,13 +34,11 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Install Android build dependencies
         run: |
-          yes | sdkmanager --licenses
-          sdkmanager \
+          mkdir -p "$ANDROID_HOME"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install \
             "platform-tools" \
             "platforms;android-36" \
             "build-tools;36.0.0" \
