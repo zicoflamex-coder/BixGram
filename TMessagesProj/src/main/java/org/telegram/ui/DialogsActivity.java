@@ -3438,9 +3438,13 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
             } else {
                 statusDrawable = new AnimatedEmojiDrawable.SwapAnimatedEmojiDrawable(null, dp(26));
                 statusDrawable.center = true;
-                // BixGram uses its own wordmark; do not render Telegram's legacy paper-plane logo.
+                // Pair BixGram's original abstract mark with its wordmark; never show Telegram's paper-plane logo.
                 logoDrawable = null;
-                actionBar.setTitle(getString(R.string.AppName), statusDrawable);
+                Drawable bixgramMark = context.getResources().getDrawable(R.drawable.bixgram_mark).mutate();
+                bixgramMark.setBounds(0, 0, dp(22), dp(22));
+                SpannableStringBuilder bixgramTitle = new SpannableStringBuilder(" " + getString(R.string.AppName));
+                bixgramTitle.setSpan(new ImageSpan(bixgramMark), 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                actionBar.setTitle(bixgramTitle, statusDrawable);
                 updateStatus(UserConfig.getInstance(currentAccount).getCurrentUser(), false);
             }
             if (folderId == 0) {
